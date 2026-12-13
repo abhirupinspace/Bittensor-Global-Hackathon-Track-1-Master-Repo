@@ -53,8 +53,9 @@ make testnet-validator    # owner hotkey, foreground (use tmux/pm2/systemd for l
 **Long-running processes.** Use pm2 or systemd:
 
 ```bash
-pm2 start ".venv/bin/python -m examples.compute_market.validator" --name validator \
-  --env ENV_FILE=.env.testnet --env BT_WALLET=<owner> --env BT_WALLET_HOTKEY=<hotkey>
+# pm2 inherits the shell environment at start time
+pm2 start scripts/run_testnet.sh --name validator --interpreter bash -- validator
+# or simply: tmux new -s validator 'make testnet-validator'
 ```
 
 ## 3. Verify (screenshot this for the demo)

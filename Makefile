@@ -16,7 +16,8 @@ help:
 	@echo "miners         m1+m2 in background (logs in .state/)"
 	@echo "validator      validator on the owner hotkey (localnet)"
 	@echo "e2e            end-to-end test on localnet (after bootstrap)"
-	@echo "testnet-deploy see docs/04-testnet-deploy.md"
+	@echo "testnet-deploy OWNER_WALLET=.. OWNER_HOTKEY=.. (see docs/04-testnet-deploy.md)"
+	@echo "testnet-miners / testnet-validator   run neurons against .env.testnet"
 
 install:
 	python3 -m venv .venv

@@ -13,6 +13,7 @@ Copy template/ to <mysubnet>/ and implement the mechanism in docs/mechanism.md:
 - tests/e2e/: an honest miner is rewarded and a cheating miner gets 0 on localnet
   (copy tests/e2e/test_localnet.py).
 Use Bittensor 11 APIs only (no Synapse/Axon/Dendrite). Run `make test`, then
-`make localnet bootstrap` and `make e2e EXAMPLE=<mysubnet>`, and fix everything until it is green.
+`make localnet bootstrap`, and run `make miners EXAMPLE=<mysubnet>` + `make validator EXAMPLE=<mysubnet>`.
+Point the copied e2e test at <mysubnet> (module path + cheat knob), run `make e2e`, and fix everything until it is green.
 Show me the logs.
 ```

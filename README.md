@@ -11,6 +11,7 @@
 | Final deadline | **Jan 12, 2027, 15:59 UTC+8** (see [hackathon info](docs/09-hackathon-info.md)) |
 | Must submit | Repo, demo video, **live testnet NetUID**, pitch/GTM |
 | Judging | Incentive mechanism **30%**, technical execution **25%**, market 15%, Bittensor fit 10%, scalability 10%, GTM 10% |
+| ⚠️ Register early | Testnet allows **one new subnet per 720 blocks (~2.4 h) network-wide**, and every team races for the same slots. Get testnet TAO and register **now**, not on deadline day: `python scripts/subnet_slot.py test` |
 
 ## What's inside
 
