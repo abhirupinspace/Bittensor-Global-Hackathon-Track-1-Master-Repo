@@ -29,11 +29,19 @@ echo "    subnet registration cost: $(bt query subnet-registration-cost --json 2
 
 NETUID="${NETUID:-}"
 if [[ -z "$NETUID" ]]; then
-  read -r -p "Register a NEW testnet subnet now (spends the cost above)? [y/N] " ok
-  [[ "$ok" == "y" ]] || { echo "aborted"; exit 1; }
-  if ! OUT=$(bt tx register-subnet -w "$OWNER_WALLET" -H "$OWNER_HOTKEY" -y --json $PASSWORD_FLAG); then
-    echo "register-subnet failed:"; echo "$OUT"; exit 1
+  if [[ "${YES:-0}" != "1" ]]; then
+    read -r -p "Register a NEW testnet subnet now (spends the cost above)? [y/N] " ok
+    [[ "$ok" == "y" ]] || { echo "aborted"; exit 1; }
   fi
+  # Registration is rate limited network-wide (1 per 720 blocks on testnet).
+  # WAIT_FOR_SLOT=1 sleeps until the window opens, then keeps retrying (other teams race for it).
+  for attempt in $(seq 1 "${REGISTER_ATTEMPTS:-1}"); do
+    [[ "${WAIT_FOR_SLOT:-0}" == "1" ]] && .venv/bin/python scripts/subnet_slot.py test --wait
+    if OUT=$(bt tx register-subnet -w "$OWNER_WALLET" -H "$OWNER_HOTKEY" -y --json $PASSWORD_FLAG); then break; fi
+    echo "register-subnet failed (attempt $attempt):"; echo "$OUT" | grep -E '"message"|"code"' | head -2
+    [[ "$attempt" == "${REGISTER_ATTEMPTS:-1}" ]] && exit 1
+    sleep 12
+  done
   NETUID=$(python3 -c "import json,sys;print(json.loads(sys.argv[1])['data']['netuid'])" "$OUT")
   echo "==> registered NETUID=$NETUID"
   echo "NETUID=$NETUID" > .env.testnet   # save early in case later steps fail

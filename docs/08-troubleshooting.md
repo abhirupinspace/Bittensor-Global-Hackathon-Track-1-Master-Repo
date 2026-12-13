@@ -22,3 +22,4 @@
 | Incentive still 0 after setting weights | Commit-reveal delay (about 1 tempo) | Wait about 72 min on testnet |
 | Public RPC errors / 429 | Rate limit about 1 req/s/IP | Raise `METAGRAPH_REFRESH_SECONDS`; run your own lite node |
 | `.env.local: Global: command not found` | Unquoted path with spaces | Quote values (scripts already do) |
+| `register-subnet` → `RateLimitExceeded` / `rate_limited` | Network-wide limit: 1 subnet per 720 blocks; someone registered recently | `python scripts/subnet_slot.py test`; `WAIT_FOR_SLOT=1 REGISTER_ATTEMPTS=20` |

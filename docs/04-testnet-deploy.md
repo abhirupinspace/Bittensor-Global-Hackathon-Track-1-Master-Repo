@@ -12,7 +12,10 @@ There is **no faucet** on testnet; the faucet extrinsic is disabled on real netw
 | Miner / validator registration burn | about τ0.0005 each (`btcli query burn --netuid N -n test`) |
 | Fees | small |
 
-Subnet registration is limited network-wide (about one per 720 blocks on testnet). If yours is rejected, wait and retry.
+**Subnet registration is rate limited network-wide**: one subnet per 720 blocks (about 2.4 h) across all of testnet. Other teams race for the same slot, and a `RateLimitExceeded` / `rate_limited` error means someone else registered recently.
+- Check the window with `python scripts/subnet_slot.py test`.
+- Register unattended with `WAIT_FOR_SLOT=1 REGISTER_ATTEMPTS=20 YES=1` and a non-interactive password (`PASSWORD_FLAG=--keychain-password` after `btcli wallet keychain save -w <wallet>`, or `BT_WALLET_PASSWORD_FILE`).
+- **Register early in the hackathon, not on deadline day.**
 
 ## 1. Deploy
 
